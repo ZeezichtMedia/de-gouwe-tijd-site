@@ -1,0 +1,87 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const currentYear = new Date().getFullYear();
+const { lang = "nl" } = Astro.props;
+
+const t = {
+  nl: {
+    description:
+      'Ervaar de historie en rust van Noordgouwe.<br />Geniet van uw verblijf in onze luxe suite "Gouden Ginkgo".',
+    contact: "Contact",
+    links: "Links",
+    reserve: "Direct Reserveren",
+    madeBy: "Website gemaakt door",
+  },
+  en: {
+    description:
+      'Experience the history and peace of Noordgouwe.<br />Enjoy your stay in our luxury suite "Gouden Ginkgo".',
+    contact: "Contact",
+    links: "Links",
+    reserve: "Book Directly",
+    madeBy: "Website made by",
+  },
+  de: {
+    description:
+      'Erleben Sie die Geschichte und Ruhe von Noordgouwe.<br />Genießen Sie Ihren Aufenthalt in unserer Luxussuite "Gouden Ginkgo".',
+    contact: "Kontakt",
+    links: "Links",
+    reserve: "Direkt Buchen",
+    madeBy: "Website erstellt von",
+  },
+};
+
+const content = t[lang as keyof typeof t] || t.nl;
+---
+
+<footer class="bg-primary text-white py-16 mt-auto">
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12"
+  >
+    <div>
+      <h3 class="font-serif text-2xl font-bold mb-6 text-accent">
+        B&B De Gouwe Tijd
+      </h3>
+      <p class="text-gray-300 leading-relaxed" set:html={content.description} />
+    </div>
+    <div>
+      <h3 class="font-serif text-lg font-bold mb-6 text-white">
+        {content.contact}
+      </h3>
+      <p class="text-gray-300 leading-relaxed">
+        Ring 17<br />
+        4317 AA Noordgouwe<br />
+        Nederland
+      </p>
+    </div>
+    <div>
+      <h3 class="font-serif text-lg font-bold mb-6 text-white">
+        {content.links}
+      </h3>
+      <ul class="text-gray-300 space-y-3">
+        <li>
+          <a
+            href={getRelativeLocaleUrl(lang, "reserveren")}
+            class="hover:text-accent transition-colors flex items-center gap-2"
+          >
+            <span>{content.reserve}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div
+    class="border-t border-white/10 mt-12 pt-8 text-center text-gray-400 text-sm"
+  >
+    &copy; {currentYear} B&B De Gouwe Tijd. <br />
+    <span class="text-xs mt-2 block opacity-70">
+      {content.madeBy}
+      <a
+        href="https://zee-zicht.nl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-blue-400 hover:text-blue-300 transition-colors">Zee-Zicht</a
+      >
+    </span>
+  </div>
+</footer>

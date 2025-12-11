@@ -1,0 +1,84 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { surroundingImages } from "../../data/images";
+---
+
+<Layout title="Umgebung" lang="de">
+    <div class="bg-secondary/30 py-24 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1
+                class="text-3xl md:text-5xl font-serif font-bold text-primary mb-6"
+            >
+                Umgebung
+            </h1>
+            <p class="text-xl text-gray-600">
+                Entdecken Sie die Perlen von Zeeland
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Item 1 -->
+            <div
+                class="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-all"
+            >
+                <img
+                    src={surroundingImages[1]}
+                    class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt="Strand & Natur"
+                />
+                <div class="p-8">
+                    <h3 class="font-serif font-bold text-xl mb-3 text-primary">
+                        Strand & Natur
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Ausgedehnte Strände und wunderschöne Naturschutzgebiete
+                        wie die Oosterschelde sind in Reichweite. Perfekt für
+                        Wanderer und Radfahrer.
+                    </p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div
+                class="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-all"
+            >
+                <img
+                    src={surroundingImages[2]}
+                    class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt="Historisches Zierikzee"
+                />
+                <div class="p-8">
+                    <h3 class="font-serif font-bold text-xl mb-3 text-primary">
+                        Historisches Zierikzee
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Besuchen Sie die nahegelegene Denkmalstadt Zierikzee mit
+                        ihren vielen historischen Gebäuden, gemütlichem Hafen
+                        und Terrassen.
+                    </p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div
+                class="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-all"
+            >
+                <img
+                    src={surroundingImages[3]}
+                    class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt="Kultur & Museen"
+                />
+                <div class="p-8">
+                    <h3 class="font-serif font-bold text-xl mb-3 text-primary">
+                        Kultur & Museen
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Besuchen Sie das beeindruckende Watersnoodmuseum in
+                        Ouwerkerk oder tauchen Sie im Stadhuismuseum in die
+                        Geschichte der Region ein.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</Layout>

@@ -1,0 +1,186 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const room1Features = [
+  "Privé-ingang",
+  "Privé buitenruimte",
+  "Airconditioning (warmen/koelen)",
+  "Vloerverwarming (badkamer)",
+  "Spiegelverwarming",
+  "Zonnepanelen (duurzaam)",
+  "Espresso apparaat & Waterkoker",
+  "Wijn- en bierglazen",
+  "TV, Spelletjes & Tijdschriften",
+  "Gratis Wifi",
+  "Eco shampoo & douchegel",
+  "Geen kookgelegenheid",
+];
+
+// ... (room2Features removed/unused)
+
+import { roomImages, breakfastImages } from "../../data/images";
+---
+
+<Layout title="Accommodatie" lang="nl">
+  <!-- Header Section -->
+  <div class="bg-secondary/30 py-24">
+    <div class="max-w-4xl mx-auto px-4 text-center animate-fade-in-up">
+      <h1 class="text-3xl md:text-6xl font-serif font-bold text-primary mb-6">
+        Onze Accommodatie
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Een knusse 'Tiny House' ervaring in een prachtige oude schuur.
+      </p>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="max-w-7xl mx-auto px-4 py-20 space-y-32">
+    <!-- Suite: Gouden Ginkgo -->
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <div class="space-y-4">
+        <div
+          class="relative group overflow-hidden rounded-2xl shadow-xl aspect-[4/3]"
+        >
+          <img
+            src={roomImages[0]}
+            alt="Suite Gouden Ginkgo Hoofdfoto"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="relative group overflow-hidden rounded-xl shadow-lg aspect-[4/3]"
+          >
+            <img
+              src={roomImages[1]}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              alt="Detail 1"
+            />
+          </div>
+          <div
+            class="relative group overflow-hidden rounded-xl shadow-lg aspect-[4/3]"
+          >
+            <img
+              src={roomImages[2]}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              alt="Detail 2"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span
+          class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block"
+          >Luxe Suite</span
+        >
+        <h2 class="text-4xl font-serif font-bold text-primary mb-6">
+          Suite "Gouden Ginkgo"
+        </h2>
+        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+          Deze charmante accommodatie heeft een stijlvolle inrichting en is
+          nieuw gemaakt in een prachtige oude schuur. Het is een knus tiny
+          house, van alle gemakken voorzien.
+          <br /><br />
+          Je slaapt op de mooiste Zeeuwse ring op Schouwen-Duiveland, volop natuur
+          en dicht bij stad en strand. Je beschikt over een nieuwe ruimte met een
+          heerlijk bed en een badkamer met vloerverwarming en spiegelverwarming. In
+          de kitchenette is een espresso apparaat, waterkoker en zijn theezakjes aanwezig.
+          Ook zijn er wijn- en bierglazen.
+          <br /><br />
+          We verwarmen en koelen met airco, douchen met een elektrische boiler en
+          alles met behulp van zonnepanelen. Er is geen gelegenheid om zelf te koken,
+          maar u kunt wel een borrelplank bestellen of vragen naar de mogelijkheden
+          voor het avondeten. Daarnaast kunt u dichtbij een restaurant bezoeken of
+          laten bezorgen.
+          <br /><br />
+          <span class="font-bold text-primary"
+            >Geschikt voor 2 personen • Gratis Wifi • Airco • Privé buitenruimte</span
+          >
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-10">
+          {
+            room1Features.map((feature) => (
+              <div class="flex items-center gap-3 text-gray-700">
+                <svg
+                  class="w-5 h-5 text-accent flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span>{feature}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <a
+          href="/nl/reserveren"
+          class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-full hover:bg-primary/90 transition-all font-semibold shadow-lg hover:shadow-xl w-full sm:w-auto text-lg"
+        >
+          Reserveer Direct
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Image Section (Breakfast) -->
+  <div class="bg-stone-50 py-20">
+    <div
+      id="ontbijt"
+      class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center lg:flex-row-reverse"
+    >
+      <div class="order-2 lg:order-1">
+        <span
+          class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block"
+          >Het Begin van de Dag</span
+        >
+        <h2 class="text-4xl font-serif font-bold text-primary mb-6">
+          Ontbijt aan de deur
+        </h2>
+        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+          Het ontbijt wordt gebracht en buiten neergezet op een afgesproken
+          tijdstip. U kunt een fijn ontbijt verwachten met biologische
+          producten, streekgebonden lekkernijen en verse scharreleitjes van onze
+          eigen lieve kipjes.
+        </p>
+      </div>
+      <div class="relative group order-1 lg:order-2">
+        <div
+          class="absolute -inset-4 bg-primary/10 rounded-2xl transform -rotate-2 transition-transform group-hover:rotate-0"
+        >
+        </div>
+        <img
+          src={breakfastImages[0]}
+          alt="Vers Ontbijt"
+          class="relative rounded-xl shadow-2xl w-full object-cover h-[400px]"
+        />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+</style>
